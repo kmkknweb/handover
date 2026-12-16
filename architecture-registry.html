@@ -1,0 +1,70 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คู่มือ Handover สมาคม</title><style>body{font-family:'Noto Sans Thai',sans-serif;background:#faf8f5;color:#302323;margin:auto;max-width:1050px;padding:20px}header{background:#711e2c;color:white;padding:24px;border-radius:12px}h2{color:#711e2c}details{background:white;border:1px solid #ddd4ca;border-radius:8px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:bold}a{color:#711e2c}input{padding:12px;width:95%;font:inherit}small{color:#666}code{overflow-wrap:anywhere}li{margin:5px 0}nav a{margin-right:15px} @media print{input,nav{display:none}details{break-inside:avoid}}</style><header><h1>คู่มือสถาปัตยกรรมระบบและส่งมอบงาน</h1>ศาลเจ้าปึงเถ่ากงม่า ขอนแก่น · ฉบับสำรวจ 1.0 · 16 ธันวาคม 2569<br>สำหรับผู้ดูแลระบบเท่านั้น</header><p>35 Apps Script · 15 Google Sheets · 18 โฟลเดอร์ · 24 ไฟล์ใน Data Sheet</p><p>ยืนยันชื่อและ ID จาก Drive และชื่อชีต/gid จาก Sheets API; การจับคู่ระบบและหน้าที่เป็นข้อสันนิษฐานจากชื่อ ยังไม่ยืนยันจากโค้ดหรือ deployment. ไม่ได้แก้ไขระบบต้นฉบับ.</p><nav><a href="#scripts">Apps Script</a><a href="#db">ฐานข้อมูล</a><a href="#folders">โฟลเดอร์</a><a href="#ops">บำรุงรักษา</a></nav><input id="q" placeholder="ค้นหาชื่อระบบ ฐานข้อมูล หรือ ID"><h2 id="scripts">ทะเบียน Apps Script</h2><div id="s"></div><h2 id="db">พจนานุกรมฐานข้อมูล</h2><div id="d"></div><h2 id="folders">โครงสร้าง Drive</h2><div id="f"></div><h2 id="ops">การบำรุงรักษาและส่งมอบ</h2><p>P1 = วิกฤต, P2 = สำคัญสูง, P3 = บริการทั่วไป, P4 = สนับสนุน; ระดับเป็นข้อเสนอ ไม่ใช่ผลทดสอบจริง</p><ol><li>ก่อนแก้ไข สำรองโค้ดและฐานข้อมูล พร้อมบันทึกเวอร์ชัน deployment และสิทธิ์ผู้ดูแล</li><li>เมื่อขัดข้อง ตรวจ Apps Script Executions, deployment, สิทธิ์ OAuth, quota และ ID ฐานข้อมูล</li><li>ทดสอบบนสำเนาก่อนเปลี่ยน production; ห้ามลบหรือเปลี่ยนชื่อชีตโดยไม่ตรวจผู้ใช้งานร่วม</li><li>ส่งมอบบัญชีและสิทธิ์ผ่านช่องทางปลอดภัย ไม่บันทึก token หรือรหัสผ่านในคู่มือ</li><li>รายการค้าง: ตรวจ GitHub ทุกหน้า, URL เว็บแอป, deployment ID, trigger, OAuth scopes, Firebase และการเชื่อมโยงจริงจากโค้ด</li></ol><script>
+const scripts=`Web portal admin v2|1x4tuJ3x_iSKcuqnKbP95_RQRQOkualajC_R1c_f_cT4RDGdEMu0DyB0-|P1|ประกาศและประวัติการจัดการเว็บ|4
+Agongama core v2|1C0b02hLyIpv69XtuXWALPJYrLzw0z_0PJQ9wHyO3eYmiueHw80xXjxJQ|P1|ผู้ใช้และบริการอากงอาม่า|3
+Khomjiw Knowledge API V3|1M6uNcU5vYJ3-ol19hUTRkyn2fwsnhdRh1axkYgveOekO4bGVL5aTn_wh|P2|ค้นคืนฐานความรู้|8
+khomjiw AI|1HAy7ZUtGZsmUsrjceAqBGpQ3cX0vy6NqSSiBfgkhuelxHjAnLgyn9p1m|P2|ตอบคำถามด้วย AI|8
+SEMS_WebApp|13wuVtWyabUKbAlRZGFdwf88B-YrdkpPJIZ22hAeNGsi21CTZfvrmJF_h|P2|เสนอขอ อนุมัติ เอกสาร เงินสดย่อย|9
+Association connect|1m4EKD04sdXHwQag8yZI0FvuNzpq7V36xHI7NB8o0KCUxrkkG9xAmM17U|P2|สมาชิก ธุรกิจ สิทธิประโยชน์|10
+Lantern Monitor|15Kha4lFO3cefbtu7uGsoYD17ojW8-m2qHWoNyvrU3vH727KFNc9q1NTa|P2|ติดตามโคม ทีมและเส้นทาง|2
+Virtual lantern|12HBheqb7H0y0b5Df0uwMYn_UcjqgSebsQ-Eeu3_SfsIfRPAOtiTlhZAs|P2|บริการโคมออนไลน์|1
+Asset|1KDAOrVyHBbC4jrQus9zydkgP2GJOiqkpCGNvvm5HyNQ3c9NmcvTF3xIv|P2|ทะเบียนทรัพย์สิน|
+Route|1ijEmccbaYSTTcWuZvRuA_6A0FLJ1qYvZS5MAI49CzYO5s0cGGPTnLG8M|P3|จัดการเส้นทาง|2
+Send orange|1faSTaGbMDtkUTDB0aQgxOORIqvyRpfuVGhDSF6X1SHGBI8n1VrG61TvP|P3|กิจกรรมส่งส้ม|
+Activity tracking|1fJwcR2YW7bzq6qhwZGue-0K-agCGyxMI_SC-y7QMOJcYBHKV5UXq8D8I|P2|ติดตามงานกิจกรรม|13
+Lantern Chinese new year|1qmTnla-5WPOEp3gEGBFbupcnbMM4K55PLg8NAADtKjS9BdN3HjNWsBBZ|P2|โคมเทศกาลตรุษจีน|1,2
+fiveface|1ZZvVTOjK9PzF1BY-OiOo4qJV_KYGHV5sFjSRdO1GdGGy0s9lJ-MoPu-R|P3|บริการ fiveface (ยังไม่ทราบรายละเอียด)|
+Acc_test|1kAAASUZFJ0SNN7mTmcQ28qayIDfvObdCVuDYEWD4boDRjrkDfpG9DQmJ|P4|ทดสอบระบบ (คาดการณ์)|
+act_board_ai|1ECKGZrMaXEfQTo1zrLV_S38VfUeg9NzuifI6zuYezwoL9NFXWBxPbRhQ|P3|AI กระดานกิจกรรม|13
+Analytics|1NDn7S1KC5QpRysg8woNLOoF-6hHYIlYAsXD8wogKjQilTz6Eyue_mS1R|P3|วิเคราะห์ข้อมูล|
+handwriting|1ln2Gmag-OgqH9rqXArbmcW9dplLD8VmkA1BawEZsrSE5DGl6isJQp5AK|P3|บริการลายมือ|
+khomjiw|16aTATjB2-w-2Y2Criz2Ci1ZLrhcq9dxoNiF0J7plxT1n51ks0AEx61mN|P2|ผู้ช่วยโคมจิ๋ว|8
+poster|1dYgpe65D1E5bbAuYvxH0UPGyNRwloq6icEUjUWYIgl9nMvVaGNnq9AeO|P3|จัดทำโปสเตอร์|
+letter|1xidgTPxRrFnJ6JHj2FNjea9hYSfo-PChZkXnR13PbvQeCocLKuYYQ9w1|P2|จัดทำจดหมาย|
+stick-rewards|1Tt8Zu4FutuA2GraNnFpKwcRAYwH0oyMYGboZrVQXv09ukSGIhOsU2_Da|P3|ข้อมูลรางวัล|7
+charity|1N5g_9nnmhEcwc6J5kN-ETopmbvyEm_j406_358fmC-Oo0tVokI775e1R|P2|ข้อมูลการกุศล|11
+photo_frame|1ksl-cYj7AuXGjG5lFSiW1WKOv8NxFgVC_rYTAOjm0CHJrjUNTXAam2uN|P3|กรอบภาพกิจกรรม|3
+act_board|1Xv_qa3qslyypE2TUBoru1aYhfPVlvTAXXpipemWpBInJDrEf6jDfunyc|P2|กระดานงานกิจกรรม|13
+activity_admin|1lMX6rcvF5ywigZd1_aCTgY0A4Hu4cM8dgnjlInzZt3tXioLDR9ARX2Tm|P2|จัดการกิจกรรม|6,13,14
+referral _code|1cXXSp-Hlxg1AsJP9aJXCdsrmNGeeZJLbaNoiexSpUBWL7RPX1JvCdjhr|P3|รหัสแนะนำและการเข้าชม|5
+interest|1kUX1TUlqv_sErLdwlBQLOxMJ64qMIdnRhykF65LiYMVRGYzFF62nyt2V|P3|บันทึกความสนใจ|14
+appact|1bFDh2yr0HpaZPpwB6j8LSCauol7WAQYiaRfSsUca38LLMLcwhBUPNijn|P3|บริการกิจกรรม|6,14
+Plan|1sXwEU0y87u70hvkoNm7zoGfw5lm1IhNAdLGPChe6HQ7wPN9-nqSG242_|P2|เข้าถึงแบบแปลน|
+Dashboards|1zLOciW4y1gPJizOslOYN1UDSBg15J1-ysNM6WRlrjh3u5CQCPkTlWId1|P3|แสดงสรุปข้อมูล|
+Certificates batch|1JTGhShRHDgZ9QTDEKGhJ9QkGxJ9VBx_QHNT_aRn049RuOg33NYnWwioV|P2|สร้างใบรับรองเป็นชุด|
+Certificate|1pdSj232Odp29DhLU5kE46XmU4p8sm0IMLk2LxZ_fndhzOUiMAJqH-DY3|P2|สร้างใบรับรองหรือใบอนุโมทนา|
+Meeting|1SeE0fHsLS0RpSIv-0zWbrqRNYHH4Z4zR3W30eGRVWgnGvyJxZ9LcrhtD|P2|เอกสารประชุม|
+Activity calendar|15VSHSfxeKF0vfgThCZCcMyM5SolCOLTWVGQPFaNS3kPokxaPVceKtdwo|P3|ปฏิทินกิจกรรม|13`.split('\n').map(x=>x.split('|'));
+const db=`แสงแห่งศรัทธา 2570|1uemRdyz54fkE1567NNSqNlBqcVuLAIMKEnxgZOW_e2U|ยอดรับบริจาค|Donations:0
+Lantern Monitor Database|18XqjOt5Bb7p9LAjyt6ZJkBhwHKRCbkJwSY8IuCZL8bs|ติดตามโคม|Sheet1:0,Activities:212157271,Years:256416901,Teams:861754353,Routes:1584677330
+Agong_Ama_Database|1SoxwYtnqC3ZFAM8-A5z3uWGeqyVwiZ7WgTiPoY0V47Y|ผู้ใช้ เซสชัน ประกาศ การ์ด กรอบภาพ|Users:1309605977,AdminSessionsV3:871002558,AdminUsersV3:915071884,Settings:661495978,Sessions:1456531710,Notice:1974346303,Popup:1991120487,GreetingCards:1391937486,PhotoFrame:317823276,TimeCapsules:263724134
+Web Portal Admin Database|1S-a8kALkkCkmmqRw6HYKqMaGcrkDZczVZ-EFzdipdpQ|ประกาศและประวัติ|Announcements:0,Audit:866922103
+referral _code_template|1g5b9hcNOAq6eEMbdKnOqqH4WeGrVYNsxkoUeeIK4Fsg|ลงทะเบียนแนะนำ ติดตั้ง เข้าชม|referral_register:946460645,referral_installs:1412394258,referral_visits:1120900316
+Temple_Activity_System|1yKIiXeIP2jvs_7cszcPaJkRoelzNWKtNP3jXIl2OueE|คำถาม คำตอบ ผู้ชนะ|questions:0,answers:362334916,winners:110112022
+Stick_rewards|1RN7sjec3n2HK4Xkb2CAxnGep9ggZ3b17uAcN7q_YzLk|รางวัล|sheet1:0
+KOMJIW V2 - Knowledge Index|14mFapGPJcYeUFIhWmEdb_-xl8DGQr1Ok2YQ14Srfu6Q|ดัชนีไฟล์และคิว|FILES:0,QUEUE:2088497119
+SEMS_Databas|1bbXlH5XuJ5CCamOFw80dVUQqcE05qAAhRAZ5vftNECA|เอกสารภายในและอนุมัติ|SETTINGS:160903143,USERS:1018251661,ROLES:1942572311,DEPARTMENTS:1327006694,EXPENSE_TYPES:1653472159,APPROVAL_RULES:1346391603,WORKFLOW_STEPS:701110950,SUPPLIERS:637329669,WORK_REQUESTS:1470239783,REQUEST_ITEMS:1509704402,QUOTATIONS:1745849854,APPROVALS:1063850067,WORKFLOW_HISTORY:189098105,DOCUMENTS:1064646616,ACCOUNTING_HANDOFF:2055164797,PETTY_CASH_FUNDS:340095582,PETTY_CASH_TRANSACTIONS:1100876875,NOTIFICATION_RULES:772089244,NOTIFICATION_LOG:793880872,AUDIT_LOG:319319288
+Association Connect Database|1rFgA6uaeE5tNSrl1gsrx1B0xgomeIYsFkqdTOtNIpJ8|สมาชิก ธุรกิจ สิทธิประโยชน์|ชีต1:0,Categories:1762771492,Members:1592580516,Businesses:954878158,Privileges:1481719810,Sessions:687246222,Settings:1539724505
+charity_data|1Gcz1R3_3CaUK-stwBPCZYVHPXQC1B-7-UAhWY2C2DjQ|การกุศล|Sheet1:2104930350,Settings:411692167
+req_order|1YMpVv4ExiZWHFEu6GcrLWij1Q_YASQALzUsPoaDniLQ|รายการคำขอ (รอตรวจสอบ)|ชีต1:0
+Activity_board|169erb_ILFNsRncotnGkVONYJuidO_c_XHEZFemJAfWc|กิจกรรม งาน ขอสนับสนุน ทีม|Activities:0,กิจกรรม:954361836,รายการงาน:409427480,SupportRequests:1882560322,Teams:49892677
+agong_activity_template|1iti9eCnndPZg63yb3AitqgSa1QveQTVgSZ7g9feVxHg|คำถาม คำตอบ ผู้ชนะ ความสนใจ|answers:1364194665,question:1122945745,winners:180369420,config:1785567992,interest:977193152
+people|1IGwKiasKljTsOUqP44mEuywJuOrt5c6C_bSK1xvedIE|ทะเบียนบุคลากร|members:710894667,honorary:1957734344,advisor:1427502252,executives:1217293761,employees:2057971037`.split('\n').map(x=>x.split('|'));
+const folders=`All_manuals|1JoQPRlW6SKQmYZjkAImK9HAhhbHddYcR
+All_plan|1tdpcvcXLNqKSJK8QiZEs54uoMqN_Zaax
+App script|1Rq7ZgLdsA_DQeHkU-ommSNNyT83TFkQP
+Certificate|1Pr9NS6UQRWGD5bKKspQp99iv94qg3y2E
+Charity_data|1wy5NZ5aVu6rIvZ7PlhEfuATsuukbNthr
+Data Sheet|19uQG9l1Q-Oz5ZW43TH70wToWRjQa8j-F
+Event_frame|1U9hX6EnSF7aigjAEgG4VGEHffSsuUs4E
+Faith lantern private slips|1Ay8YAqfeVqxG5dNWg0pztqwfDO0rvAU0
+Finance|159IXkosmMWrZ4E-9LBcO_dEUnxeYYwVn
+Images storage|12puzsAcOJEFp17BduwOgMmZwXDMpwrDr
+Khomjiw knowledge center|1x_jRpyXGMChHUS95a2-_RTqhAV7U71ET
+Law documents|1eSpi527BRn7C_9WOeMha3N2Xm8m9osYJ
+Meeting|1mckXjnc4SVjLi838P3n86TwiZT-BsRgL
+poster_template|1nDUj5JbrMMQ8UE5lkerDY8PAGg5CUvzD
+SEMS_Documents|1vG6QxC3BUV0tZDw7NvNZDW9clwHfT9kd
+VDO|1j3CZdYrnxA9-uSxhojqg8ZcqpRcuZ5g5
+จดหมายเวียน_Output|123LeINbzZPPnFrghy8Prv6rbl4HDNyhp
+รูปคณะกรรมการบริหารและกรรมการกิตติมศักดิ์|1cLXafGoP9a88CPpdVCoUlRLXMT0BSN6b`.split('\n').map(x=>x.split('|'));
+const fm={2:[11],3:[11],4:[15],7:[8],12:[8],19:[14],20:[17],22:[5],23:[7],29:[2],31:[4],32:[4],33:[13]};const link=(url,t)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${t}</a>`;const sl=id=>`https://docs.google.com/spreadsheets/d/${id}/edit`;const fl=id=>`https://drive.google.com/drive/folders/${id}`;document.querySelector('#s').innerHTML=scripts.map(([n,id,p,desc,refs],i)=>`<details><summary>${i+1}. ${n} · ${p}</summary><p>หน้าที่ที่คาด: ${desc}</p><p>ผลกระทบที่คาด: บริการด้าน${desc}อาจหยุดชะงัก</p><p>Script ID: <code>${id}</code> · ${link('https://script.google.com/d/'+id+'/edit','เปิดโปรเจกต์')}</p><p>ฐานข้อมูลที่คาดว่าเกี่ยวข้อง: ${refs?refs.split(',').map(k=>link(sl(db[k-1][1]),db[k-1][0])).join(' / '):'ยังไม่พบหลักฐาน'}</p><p>โฟลเดอร์ที่อาจเกี่ยวข้อง: ${(fm[i]||[]).map(k=>link(fl(folders[k-1][1]),folders[k-1][0])).join(' / ')||'รอตรวจสอบ'}</p><small>Deployment, เว็บไซต์, สถานะใช้งาน และการเชื่อมต่อจริง: รอตรวจสอบ</small></details>`).join('');document.querySelector('#d').innerHTML=db.map(([n,id,desc,tabs],i)=>`<details><summary>${n} · ${tabs.split(',').length} ชีต</summary><p>ข้อมูลที่คาดจากชื่อ: ${desc}</p><p>ID: <code>${id}</code> · ${link(sl(id),'เปิดฐานข้อมูล')}</p><p>Apps Script ที่อาจเกี่ยวข้อง: ${scripts.filter(s=>s[4].split(',').includes(String(i+1))).map(s=>s[0]).join(', ')||'รอตรวจสอบ'}</p><ul>${tabs.split(',').map(t=>{let [name,gid]=t.split(':');return `<li>${link(sl(id)+'#gid='+gid,name)} · gid ${gid}</li>`}).join('')}</ul></details>`).join('');document.querySelector('#f').innerHTML=folders.map(([n,id])=>`<details><summary>${n}</summary><p>Folder ID: <code>${id}</code> · ${link(fl(id),'เปิดโฟลเดอร์')}</p></details>`).join('');document.querySelector('#q').oninput=e=>document.querySelectorAll('details').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(e.target.value.toLowerCase()));</script></html>
