@@ -86,3 +86,5 @@ window.handoverCategories=cats;
 cats[1].rows.push({n:'FengShui',d:'อ่านฐานความรู้ฮวงจุ้ย 7 ชีตและตรวจโครงสร้าง',guide:'index.html#online',status:'สร้าง Deployment แล้ว; รอตรวจ API จริง'},{n:'BaZi backend',d:'คำนวณและประกอบคำอธิบาย AI; ชื่อโปรเจกต์จริงรอยืนยัน',guide:'index.html#online',status:'ผู้ใช้แจ้ง Deploy แล้ว'});cats[2].rows.push({n:'ฐานความรู้ FengShui',d:'ฮวงจุ้ยแปดตำหนัก',extra:'01_KUA / 02_CALCULATION / 03_DIRECTIONS / 04_MEANINGS / 05_RECOMMENDATIONS / 06_KNOWLEDGE / 07_SOURCES',guide:'index.html#online'});
 
 cats[1].rows.push({n:'NgoHeng',d:'API อ่านฐานความรู้โหงวเฮ้งและตรวจโครงสร้าง',guide:'index.html#online',status:'ผู้ใช้สร้าง Deployment แล้ว; รอตรวจ API จริง'});cats[2].rows.push({n:'ฐานความรู้ NgoHeng',d:'24 หมวด 92 ลักษณะ; แนวตำรา 麻衣神相',extra:'ลักษณะ / สูตรการวัด / 12 วัง / ข้อมูลอ้างอิง',guide:'index.html#online'});
+
+for(const r of cats[0].rows){if(r.n==='webportal'){r.d+='; ISMS V2.8 แทนเมนู CCTV เดิม คงคลังแบบแปลนสามระบบ';r.guide='/webportal/manuals.html?manual=isms';r.site='https://kmkknweb.github.io/webportal/';r.status='ปรับปรุง 26 ธันวาคม 2569 · ISMS V2.8 รอทดสอบฟังก์ชันล่าสุดบนเว็บจริง';}}
